@@ -1,6 +1,7 @@
+/* fonts first: its web font @import must precede all other rules */
+@import '../styles/fonts.css';
 @import '../styles/root.css';
 /*@import '../styles/theme.css';*/
-@import '../styles/fonts.css';
 @import '../styles/default.css';
 /*@import [PACKAGES BEFORE OVERRIDES]*/
 /*@import '../styles/overrides.css';*/

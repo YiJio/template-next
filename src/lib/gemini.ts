@@ -1,19 +1,13 @@
+// server only, so the key never reaches the browser. call it from a route handler
+// that checks the user, otherwise anyone can spend your quota
 // packages
-import { GoogleGenerativeAI, HarmBlockThreshold, HarmCategory } from '@google/generative-ai';
+import 'server-only';
+import { GoogleGenAI } from '@google/genai';
 
-const safetySettings = [{
-	category: HarmCategory.HARM_CATEGORY_HARASSMENT,
-	threshold: HarmBlockThreshold.BLOCK_LOW_AND_ABOVE,
-}, {
-	category: HarmCategory.HARM_CATEGORY_HATE_SPEECH,
-	threshold: HarmBlockThreshold.BLOCK_LOW_AND_ABOVE,
-}];
+const MODEL = process.env.GEMINI_MODEL || 'gemini-flash-latest';
 
-const genAI = new GoogleGenerativeAI(process.env.NEXT_PUBLIC_GEMINI_PUBLIC_KEY);
-const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash', safetySettings: safetySettings });
-
-/*const prompt = 'Write a story about a magic backpack.';
-const result = await model.generateContent(prompt);
-console.log(result.response.text());*/
-
-export default model;
+export async function generateText(prompt: string) {
+	const client = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+	const response = await client.models.generateContent({ model: MODEL, contents: prompt });
+	return response.text;
+}

@@ -14,8 +14,8 @@ export const DateUtil = {
 		// within [7, 14, 30, etc.] days, not actually counting for same month
 		const todayDate = new Date();
 		const theDate = new Date(date);
-		var theDiff = todayDate.getTime() - theDate.getTime();
-		var diff = Math.abs(theDiff / (1000*60*60*24.0));
+		const theDiff = todayDate.getTime() - theDate.getTime();
+		const diff = Math.abs(theDiff / (1000*60*60*24.0));
 		return diff <= days;
 	},
 	isDateInThisMonth(date: string | Date) {
