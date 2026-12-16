@@ -1,28 +1,17 @@
 // packages
-import { NextRequest, NextResponse } from 'next/server';
-import { cookies } from 'next/headers';
+import { z } from 'zod';
 // libraries
+import { readBody, withUser } from '@/lib/server/api';
 
-// utils
+const userSchema = z.object({ name: z.string().trim().min(1).max(100) });
 
-export async function GET() {
-	try {
-		// do something here
-		//const user = await function();
-		return NextResponse.json({ user });
-	} catch(e) {
-		console.error(e);
-		return NextResponse.json({ error: 'Unable to retrieve user.' }, { status: 500 });
-	}
-}
+export const GET = withUser(async (request, userId) => {
+	// load the user from your database here
+	return { user: { id: userId } };
+});
 
-export async function PUT(req: NextRequest) {
-	const cookieStore = await cookies();
-	const userId = cookieStore.get('user_id')?.value;
-	const body = await req.json();
-	const { name } = body;
-	if (!userId) { return NextResponse.json({ error: 'User ID not found in cookies.' }, { status: 400 }); }
-	// do something here
-	// 
-	return NextResponse.json({ success: true });
-}
+export const PUT = withUser(async (request, userId) => {
+	const { name } = await readBody(request, userSchema);
+	// save the change here
+	return { user: { id: userId, name } };
+});

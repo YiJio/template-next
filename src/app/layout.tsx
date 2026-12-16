@@ -4,7 +4,8 @@ import type { Metadata } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import localFont from 'next/font/local';
 // css
-import '../styles/globals.css'; // delete
+// components
+import { Providers } from './providers';
 import './index.css';
 
 const geistSans = Geist({
@@ -55,7 +56,7 @@ export default function RootLayout({
 		<html lang='en'>
 			<body className={`${geistSans.variable} ${geistMono.variable} ${arimo.className}`}>
 				<Suspense fallback={<>Loading...</>}>
-					{children}
+					<Providers>{children}</Providers>
 				</Suspense>
 			</body>
 		</html>
